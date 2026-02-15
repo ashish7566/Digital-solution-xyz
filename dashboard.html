@@ -1,0 +1,79 @@
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+import { getAuth, onAuthStateChanged, signOut }
+from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+
+/* Firebase */
+const firebaseConfig={
+  apiKey:"AIzaSyB1l3rttd2rHJ7xVR7v6MIy7WnqmBaCLfI",
+  authDomain:"osin-2518a.firebaseapp.com",
+  projectId:"osin-2518a"
+};
+
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+
+/* Protect page */
+onAuthStateChanged(auth,user=>{
+  if(!user) location.href="index.html";
+});
+
+window.logout=()=>{
+  signOut(auth).then(()=>location.href="index.html");
+};
+
+/* Render helper */
+function renderResult(box,data){
+  box.innerHTML="";
+  Object.entries(data).forEach(([k,v])=>{
+    box.innerHTML+=`<div><b>${k}</b>: ${typeof v==="object"?JSON.stringify(v):v}</div>`;
+  });
+}
+
+/* ============================= */
+/* 🔹 Aadhaar Lookup Updated */
+/* ============================= */
+window.lookupAadhaar=()=>{
+  const box=document.getElementById("aadhaarRes");
+  box.textContent="Loading…";
+
+  fetch(`https://api.paanel.shop/numapi.php?action=api&key=gfhint&aadhar=${encodeURIComponent(aadhaar.value)}`)
+    .then(r=>r.json())
+    .then(d=>renderResult(box,d))
+    .catch(()=>box.textContent="Error");
+};
+
+/* ============================= */
+/* 🔹 Number Lookup Updated */
+/* ============================= */
+window.lookupNumber=()=>{
+  const box=document.getElementById("numberRes");
+  box.textContent="Loading…";
+
+  fetch(`https://api.vectorxo.online/lookup?key=@Cyber_XSupport&mobile=${encodeURIComponent(number.value)}`)
+    .then(r=>r.json())
+    .then(d=>renderResult(box,d))
+    .catch(()=>box.textContent="Error");
+};
+
+/* ============================= */
+/* 🔹 Vehicle Lookup Updated */
+/* ============================= */
+window.lookupVehicle=()=>{
+  const box=document.getElementById("vehicleRes");
+  box.textContent="Loading…";
+
+  fetch(`https://api.paanel.shop/numapi.php?action=api&key=gfhint&vehicle=${encodeURIComponent(vehicle.value)}`)
+    .then(r=>r.json())
+    .then(d=>renderResult(box,d))
+    .catch(()=>box.textContent="Error");
+};
+
+/* ============================= */
+/* 🔹 Copy Result */
+/* ============================= */
+window.copyResult=(id)=>{
+  navigator.clipboard.writeText(document.getElementById(id).innerText);
+  alert("Copied ✅");
+};
+</script>
